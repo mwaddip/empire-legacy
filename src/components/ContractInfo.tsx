@@ -73,14 +73,25 @@ const ContractInfo: React.FC = () => {
                   <strong>Trading Pair Reserves:</strong>
                 </div>
                 <div style={{ marginBottom: '5px' }}>
-                  Token0: {pairInfo.formattedReserve0}
+                  <strong>Token0:</strong> {pairInfo.formattedReserve0}
                   <br/>
-                  <small>{pairInfo.token0}</small>
+                  <small style={{ fontFamily: 'monospace', fontSize: '10px' }}>{pairInfo.token0}</small>
+                  <br/>
+                  <small>Raw: {pairInfo.reserve0}</small>
                 </div>
-                <div>
-                  Token1: {pairInfo.formattedReserve1}
+                <div style={{ marginBottom: '10px' }}>
+                  <strong>Token1:</strong> {pairInfo.formattedReserve1}
                   <br/>
-                  <small>{pairInfo.token1}</small>
+                  <small style={{ fontFamily: 'monospace', fontSize: '10px' }}>{pairInfo.token1}</small>
+                  <br/>
+                  <small>Raw: {pairInfo.reserve1}</small>
+                </div>
+                <div style={{ fontSize: '12px', color: '#6c757d' }}>
+                  <strong>Price (Token1/Token0):</strong> {
+                    pairInfo.reserve0 !== '0'
+                      ? (parseFloat(pairInfo.formattedReserve1) / parseFloat(pairInfo.formattedReserve0)).toFixed(6)
+                      : 'N/A'
+                  }
                 </div>
               </div>
             )}

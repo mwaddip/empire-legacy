@@ -1,6 +1,7 @@
 import React from 'react';
 import WalletConnection from './components/WalletConnection';
 import ContractInfo from './components/ContractInfo';
+import SwapInterface from './components/SwapInterface';
 import './App.css'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
 
       <main>
         <WalletConnection />
+        <SwapInterface />
         <ContractInfo />
       </main>
     </div>
